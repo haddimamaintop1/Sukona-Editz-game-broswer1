@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<!-- saved from url=(0065)file:///C:/Users/intel/OneDrive/Desktop/java%20luncher/index.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SUKONA EDITZ | Gaming World</title>
+
+<style>
+
+/* ===== GLOBAL ===== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #080810;
+    --card: #151522;
+    --purple: #9333ea;
+    --cyan: #22d3ee;
+    --white: #ffffff;
+    --muted: #aaaabc;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+/* ===== HEADER ===== */
+
+header {
+    height: 78px;
+    padding: 0 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #10101bee;
+    border-bottom: 1px solid #29293a;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(15px);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: var(--purple);
+}
+
+.logo span {
+    color: white;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #ddd;
+    font-size: 13px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--cyan);
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    color: white;
+    border: none;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+/* ===== HERO ===== */
+
+.hero {
+    min-height: 510px;
+    padding: 100px 8%;
+    display: flex;
+    align-items: center;
+    background:
+    radial-gradient(ellipse at 80% 50%, #7c3aed44, transparent 55%),
+    linear-gradient(120deg, #000000, #080810);
+    position: relative;
+}
+
+.hero-content {
+    max-width: 650px;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-tag {
+    color: var(--cyan);
+    font-size: 13px;
+    letter-spacing: 5px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 7vw, 78px);
+    line-height: 1.05;
+    font-weight: 900;
+}
+
+.hero h1 span {
+    color: var(--purple);
+}
+
+.hero p {
+    color: var(--muted);
+    margin: 24px 0 32px;
+    max-width: 490px;
+    line-height: 1.8;
+}
+
+.primary-btn {
+    display: inline-block;
+    padding: 16px 32px;
+    background: linear-gradient(90deg, #7c3aed, #a855f7);
+    border-radius: 7px;
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.primary-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 25px #9333ea88;
+}
+
+/* ===== GAMES SECTION ===== */
+
+.section {
+    padding: 70px 7%;
+}
+
+.heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 35px;
+}
+
+.heading h2 {
+    font-size: 30px;
+}
+
+.heading h2 span {
+    color: var(--purple);
+}
+
+.heading p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 9px;
+}
+
+/* SEARCH */
+
+.search-box {
+    width: 100%;
+    max-width: 380px;
+    padding: 15px;
+    background: #171727;
+    border: 1px solid #36364c;
+    border-radius: 8px;
+    outline: none;
+    color: white;
+    font-size: 14px;
+}
+
+.search-box:focus {
+    border-color: var(--purple);
+}
+
+/* FILTER BUTTONS */
+
+.filters {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.filter-btn {
+    background: #171727;
+    border: 1px solid #34344a;
+    color: #ccc;
+    padding: 11px 22px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: var(--purple);
+    color: white;
+    border-color: var(--purple);
+}
+
+/* ===== GAME GRID ===== */
+
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.game-card {
+    background: var(--card);
+    border: 1px solid #29293b;
+    border-radius: 13px;
+    overflow: hidden;
+    transition: .35s;
+}
+
+.game-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--purple);
+    box-shadow: 0 12px 35px #9333ea30;
+}
+
+/* GAME IMAGES */
+
+.game-art {
+    height: 210px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #202033;
+    padding: 0;
+    position: relative;
+}
+
+.game-art img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .5s;
+}
+
+.game-card:hover .game-art img {
+    transform: scale(1.08);
+}
+
+/* GAME DETAILS */
+
+.game-info {
+    padding: 21px;
+}
+
+.game-info h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.game-info p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    min-height: 44px;
+}
+
+.game-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.category {
+    color: var(--cyan);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.play-btn {
+    padding: 11px 17px;
+    background: var(--purple);
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.play-btn:hover {
+    background: #a855f7;
+}
+
+.no-results {
+    display: none;
+    text-align: center;
+    padding: 40px;
+    color: var(--muted);
+}
+
+/* ===== ABOUT ===== */
+
+.about {
+    padding: 80px 10%;
+    text-align: center;
+    background: #11111d;
+}
+
+.about h2 {
+    font-size: 32px;
+    margin-bottom: 22px;
+}
+
+.about h2 span {
+    color: var(--purple);
+}
+
+.about p {
+    max-width: 700px;
+    margin: auto;
+    color: var(--muted);
+    line-height: 1.9;
+}
+
+/* ===== FOOTER ===== */
+
+footer {
+    padding: 35px 7%;
+    background: #07070d;
+    text-align: center;
+    border-top: 1px solid #28283b;
+}
+
+footer h2 {
+    color: var(--purple);
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+footer p {
+    color: #77778c;
+    font-size: 12px;
+    line-height: 2;
+}
+
+/* ===== MOBILE RESPONSIVE ===== */
+
+@media(max-width: 850px) {
+    .games-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 600px) {
+
+    header {
+        padding: 0 5%;
+    }
+
+    .logo {
+        font-size: 19px;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 78px;
+        left: 0;
+        width: 100%;
+        background: #11111d;
+        padding: 25px;
+        flex-direction: column;
+    }
+
+    nav.show {
+        display: flex;
+    }
+
+    .hero {
+        padding: 80px 6%;
+        min-height: 430px;
+    }
+
+    .section {
+        padding: 50px 5%;
+    }
+
+    .games-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .heading h2 {
+        font-size: 25px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <div class="logo">
+        SUKONA <span>EDITZ</span>
+    </div>
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+    <nav id="navigation">
+        <a href="file:///C:/Users/intel/OneDrive/Desktop/java%20luncher/index.html#home">HOME</a>
+        <a href="file:///C:/Users/intel/OneDrive/Desktop/java%20luncher/index.html#games">GAMES</a>
+        <a href="file:///C:/Users/intel/OneDrive/Desktop/java%20luncher/index.html#about">ABOUT</a>
+        <a href="file:///C:/Users/intel/OneDrive/Desktop/java%20luncher/index.html#contact">CONTACT</a>
+        <a href="file:///C:/Users/intel/OneDrive/Desktop/java%20luncher/index.html#my_own_game">own game</a>
+    </nav>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <div class="hero-tag">
+            WELCOME TO THE GAMING WORLD
+        </div>
+
+        <h1>
+            PLAY MORE.<br>
+            <span>WIN MORE.</span>
+        </h1>
+
+        <p>
+            Welcome to SUKONA EDITZ.
+            Explore your favorite games,
+            discover exciting adventures
+            and enter a new gaming world.
+        </p>
+
+        <a href="file:///C:/Users/intel/OneDrive/Desktop/java%20luncher/index.html#games" class="primary-btn">
+            EXPLORE GAMES →
+        </a>
+
+    </div>
+
+</section>
+
+<!-- GAMES -->
+
+<section class="section" id="games">
+
+    <div class="heading">
+
+        <div>
+            <h2>EXPLORE <span>GAMES</span></h2>
+            <p>Discover your favorite games.</p>
+        </div>
+
+        <input type="text" id="searchInput" class="search-box" placeholder="🔍 Search games...">
+
+    </div>
+
+    <!-- FILTERS -->
+
+    <div class="filters">
+
+        <button class="filter-btn active" onclick="filterGames('all', this)">
+            ALL
+        </button>
+
+        <button class="filter-btn" onclick="filterGames('adventure', this)">
+            ADVENTURE
+        </button>
+
+        <button class="filter-btn" onclick="filterGames('action', this)">
+            ACTION
+        </button>
+
+        <button class="filter-btn" onclick="filterGames('online', this)">
+            ONLINE
+        </button>
+
+          <button class="filter-btn active" onclick="filterGames('own games', this)">
+          own game
+        </button>
+
+    </div>
+
+    <!-- GAME CARDS -->
+
+    <div class="games-grid" id="gamesGrid">
+
+        <!-- MINECRAFT -->
+
+        <div class="game-card" data-category="adventure">
+
+            <div class="game-art">
+                <img src="./SUKONA EDITZ _ Gaming World_files/photo-1612287230202-1ff1d85d1bdf" alt="Minecraft">
+
+            </div>
+
+            <div class="game-info">
+
+                <h3>Minecraft</h3>
+
+                <p>
+                    Build, explore and survive
+                    in your own block world.
+                </p>
+
+                <div class="game-bottom">
+                    <span class="category">Adventure</span>
+
+                    <a href="https://www.minecraft.net/" target="_blank" rel="noopener noreferrer" class="play-btn">PLAY NOW</a>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ROBLOX -->
+
+        <div class="game-card" data-category="online">
+
+            <div class="game-art">
+                <img src="./SUKONA EDITZ _ Gaming World_files/photo-1612287230202-1ff1d85d1bdf" alt="Roblox">
+            </div>
+
+            <div class="game-info">
+
+                <h3>Roblox</h3>
+
+                <p>
+                    Explore millions of experiences
+                    created by players.
+                </p>
+
+                <div class="game-bottom">
+                    <span class="category">Online</span>
+
+                    <a href="https://www.roblox.com/" target="_blank" rel="noopener noreferrer" class="play-btn">PLAY NOW</a>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- FORTNITE -->
+
+        <div class="game-card" data-category="action">
+
+            <div class="game-art">
+                <img src="./SUKONA EDITZ _ Gaming World_files/photo-1542751371-adc38448a05e" alt="Fortnite" onerror="this.src='https://placehold.co/800x450/151522/22d3ee?text=Fortnite'">
+            </div>
+
+            <div class="game-info">
+
+                <h3>Fortnite</h3>
+
+                <p>
+                    Experience exciting battles
+                    and creative worlds.
+                </p>
+
+                <div class="game-bottom">
+                    <span class="category">Action</span>
+
+                    <a href="https://www.fortnite.com/" target="_blank" rel="noopener noreferrer" class="play-btn">PLAY NOW</a>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- CRAZYGAMES -->
+
+        <div class="game-card" data-category="online">
+
+            <div class="game-art">
+                <img src="file:///C:/Users/intel/OneDrive/Desktop/java%20luncher/images/crazygames.jpg" alt="CrazyGames artwork">
+            </div>
+
+            <div class="game-info">
+
+                <h3>Browser Games</h3>
+
+                <p>
+                    Discover free browser games
+                    and enjoy online fun.
+                </p>
+
+                <div class="game-bottom">
+                    <span class="category">Online</span>
+
+                    <a href="https://www.crazygames.com/" target="_blank" rel="noopener noreferrer" class="play-btn">PLAY NOW</a>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- FREE FIRE -->
+
+        <div class="game-card" data-category="action">
+
+            <div class="game-art">
+                <img src="./SUKONA EDITZ _ Gaming World_files/photo-1542751371-adc38448a05e" alt="Free Fire" fire="" game="" artwork"="" aria-placeholder="https://placehold.co/800x450/151522/22d3ee?text=Free+Fire">
+            </div>
+
+            <div class="game-info">
+
+                <h3>Free Fire</h3>
+
+                <p>
+                    Enter an intense
+                    survival battle experience.
+                </p>
+
+                <div class="game-bottom">
+                    <span class="category">Action</span>
+
+                    <a href="https://ff.garena.com/" target="_blank" rel="noopener noreferrer" class="play-btn">PLAY NOW</a>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- AMONG US -->
+
+        <div class="game-card" data-category="adventure">
+
+            <div class="game-art">
+                <img src="file:///C:/Users/intel/OneDrive/Desktop/java%20luncher/images/amongus.jpg" alt="Among Us artwork">
+            </div>
+
+            <div class="game-info">
+
+                <h3>Among Us</h3>
+
+                <p>
+                    Work together with your
+                    crew and find the impostor.
+                </p>
+
+                <div class="game-bottom">
+                    <span class="category">Adventure</span>
+
+                    <a href="https://www.innersloth.com/games/among-us/" target="_blank" rel="noopener noreferrer" class="play-btn">PLAY NOW</a>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+            <!-- owan minecraft launcher -->
+
+        <div class="game-card" data-category="adventure">
+
+            <div class="game-art">
+                <img src="./SUKONA EDITZ _ Gaming World_files/photo-1542751371-adc38448a05e" alt="sukona launcher" launcher="" game="" artwork"="" aria-placeholder="https://placehold.co/800x450/151522/22d3ee?text=Free+Fire">
+            </div>
+
+            <div class="game-info">
+
+                <h3>SUKONA launcher</h3>
+
+                <p>
+                   build,explore and multiplayer server 
+                   your own server
+                </p>
+
+                <div class="game-bottom">
+                    <span class="category">Action</span>
+
+                    <a href="https://ff.garena.com/" target="_blank" rel="noopener noreferrer" class="play-btn">Starts now</a>
+                </div>
+
+            </div>
+        </div>
+
+
+    <div class="no-results" id="noResults">
+        No games found. Try another search!
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+
+    <h2>ABOUT <span>SUKONA EDITZ</span></h2>
+
+    <p>
+        SUKONA EDITZ is a gaming discovery platform
+        made for gamers. Discover games, explore
+        new adventures and enjoy your gaming world.
+        Your next adventure starts here!owner have won YT channal ,the <link rel="apple-touch-icon" href="file:///C:/Users/intel/OneDrive/Desktop/java%20luncher/www.youtube.com/@ItzSukona_Editz">
+
+
+</p></section>
+
+<!-- FOOTER -->
+
+<footer id="contact">
+
+    <h2>SUKONA EDITZ</h2>
+
+    <p>YOUR GAMING WORLD</p>
+
+    <p>
+        © <span id="year">2026</span>
+        SUKONA EDITZ. All Rights Reserved.
+    </p>
+
+    <p>
+        Independent gaming discovery website.
+        Not affiliated with the listed game publishers.
+    </p>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// MOBILE MENU
+
+function toggleMenu() {
+
+    document.getElementById("navigation")
+    .classList.toggle("show");
+
+}
+
+// FILTER GAMES
+
+let selectedCategory = "all";
+
+function filterGames(category, button) {
+
+    selectedCategory = category;
+
+    document.querySelectorAll(".filter-btn")
+    .forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    updateGames();
+
+}
+
+// SEARCH GAMES
+
+document.getElementById("searchInput")
+.addEventListener("input", updateGames);
+
+// UPDATE GAME LIST
+
+function updateGames() {
+
+    const search = document.getElementById("searchInput")
+    .value.toLowerCase();
+
+    const cards = document.querySelectorAll(".game-card");
+
+    let visibleCount = 0;
+
+    cards.forEach(card => {
+
+        const name = card.querySelector("h3")
+        .textContent.toLowerCase();
+
+        const description = card.querySelector("p")
+        .textContent.toLowerCase();
+
+        const category = card.dataset.category;
+
+        const matchesSearch =
+        name.includes(search) ||
+        description.includes(search);
+
+        const matchesCategory =
+        selectedCategory === "all" ||
+        category === selectedCategory;
+
+        const show =
+        matchesSearch && matchesCategory;
+
+        card.style.display = show ? "block" : "none";
+
+        if(show) visibleCount++;
+
+    });
+
+    document.getElementById("noResults")
+    .style.display = visibleCount === 0 ? "block" : "none";
+
+}
+
+// CURRENT YEAR
+
+document.getElementById("year").textContent =
+new Date().getFullYear();
+
+</script>
+
+
+
+</body></html>
